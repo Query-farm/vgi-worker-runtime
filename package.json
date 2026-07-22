@@ -1,0 +1,50 @@
+{
+  "name": "@query-farm/vgi-worker-runtime",
+  "version": "0.1.0",
+  "description": "Browser (worker:) transport runtime for VGI workers \u2014 the JS/TS worker-side of DuckDB-WASM's SharedArrayBuffer channel. Rust\u2192wasm (emscripten) and pure-TypeScript worker paths.",
+  "license": "MIT",
+  "author": "Query Farm LLC <hello@query.farm>",
+  "repository": "https://github.com/Query-farm/vgi-worker-runtime",
+  "type": "module",
+  "files": [
+    "wasm",
+    "ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./wasm/vgi_worker_lib.js": "./wasm/vgi_worker_lib.js",
+    "./wasm/vgi_worker_pre.js": "./wasm/vgi_worker_pre.js",
+    "./wasm/vgi-worker-boot.js": "./wasm/vgi-worker-boot.js",
+    "./ts/sab": {
+      "types": "./ts/sab.d.ts",
+      "bun": "./ts/sab.ts",
+      "import": "./ts/sab.js"
+    },
+    "./ts/ts-worker-boot.js": "./ts/ts-worker-boot.js"
+  },
+  "peerDependencies": {
+    "@query-farm/vgi-rpc": ">=0.16"
+  },
+  "peerDependenciesMeta": {
+    "@query-farm/vgi-rpc": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "keywords": [
+    "vgi",
+    "duckdb",
+    "duckdb-wasm",
+    "worker",
+    "sharedarraybuffer",
+    "wasm",
+    "emscripten"
+  ],
+  "devDependencies": {
+    "@query-farm/vgi-rpc": ">=0.16",
+    "typescript": "^5"
+  }
+}
