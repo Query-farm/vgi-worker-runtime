@@ -46,5 +46,8 @@
   "devDependencies": {
     "@query-farm/vgi-rpc": ">=0.16",
     "typescript": "^5"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
